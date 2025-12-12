@@ -11,6 +11,11 @@ export default defineConfig({
       ],
     },
     globals: true,
+    coverage: {
+      provider: 'v8',
+      reporter: ['html', 'text', 'lcov', 'cobertura'],
+      reportsDirectory: './test_results/corridor-ui/',
+    },
   },
 });
 
