@@ -6,11 +6,15 @@ export default defineConfig({
     browser: {
       enabled: true,
       provider: playwright(),
-      instances: [
-        { browser: 'chromium' },
-      ],
+      headless: false, // Show browser window during tests
+      instances: [{ browser: 'chromium' }],
     },
     globals: true,
+    server: {
+      deps: {
+        inline: ['devextreme'],
+      },
+    },
     coverage: {
       provider: 'v8',
       reporter: ['html', 'text', 'lcov', 'cobertura'],
@@ -18,4 +22,3 @@ export default defineConfig({
     },
   },
 });
-
